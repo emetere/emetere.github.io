@@ -28,6 +28,7 @@
       --heading: #444;
       --rule: #eaeaea;
       --link: #0066cc;
+      --card-bg: #f8f9fa;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -37,11 +38,12 @@
         --heading: #d0d3d8;
         --rule: #2a2e35;
         --link: #6cb2ff;
+        --card-bg: #1c2026;
       }
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      max-width: 800px;
+      max-width: 820px;
       margin: 40px auto;
       padding: 0 20px;
       color: var(--text);
@@ -60,6 +62,36 @@
     ul { padding-left: 20px; }
     li { margin-bottom: 6px; }
     .note { color: var(--muted); font-size: 0.9em; }
+
+    /* Responsive 10-photo gallery */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .photo-card {
+      margin: 0;
+      background: var(--card-bg);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-card figcaption {
+      font-size: 0.8em;
+      color: var(--muted);
+      padding: 6px 8px;
+      text-align: center;
+    }
+
     details.year { margin: 8px 0; border-bottom: 1px solid var(--rule); padding-bottom: 6px; }
     details.year summary { cursor: pointer; font-weight: 600; color: var(--heading); padding: 6px 0; }
     .count { color: var(--muted); font-weight: 400; }
@@ -67,6 +99,7 @@
     .publication details { margin-top: 4px; font-size: 0.92em; color: var(--muted); }
     .publication details summary { cursor: pointer; color: var(--link); display: inline-block; }
     .publication details p { margin: 6px 0 4px 0; padding-left: 10px; border-left: 2px solid var(--rule); color: var(--text); }
+    .doi-auto { font-size: 0.88em; }
     footer { margin-top: 50px; padding-top: 15px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.85em; }
   </style>
 </head>
@@ -83,6 +116,53 @@
       <a href="assets/NewCV_Combo2.pdf" target="_blank" rel="noopener">Curriculum Vitae (PDF)</a>
     </div>
   </header>
+
+  <section id="photos">
+    <h2>Photos &amp; Gallery</h2>
+    <p class="note">Upload your 10 personal photos into your repository's <code>assets/</code> folder named <code>photo1.jpg</code> through <code>photo10.jpg</code>.</p>
+    <div class="photo-grid">
+      <figure class="photo-card">
+        <img src="assets/photo1.jpg" alt="Prof. Moses Eterigho Emetere - Photo 1" loading="lazy">
+        <figcaption>Portrait / Profile</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="assets/photo2.jpg" alt="Prof. Moses Eterigho Emetere - Photo 2" loading="lazy">
+        <figcaption>Academic Event</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="assets/photo3.jpg" alt="Prof. Moses Eterigho Emetere - Photo 3" loading="lazy">
+        <figcaption>Conference Presentation</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="assets/photo4.jpg" alt="Prof. Moses Eterigho Emetere - Photo 4" loading="lazy">
+        <figcaption>Research visit to MAMI, University of Gotternburg, Germany</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="assets/photo5.jpg" alt="Prof. Moses Eterigho Emetere - Photo 5" loading="lazy">
+        <figcaption>Industry Collaboration- NNPC</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="assets/photo6.jpg" alt="Prof. Moses Eterigho Emetere - Photo 6" loading="lazy">
+        <figcaption>Conference Activity-University of California, USA</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="assets/photo7.jpg" alt="Prof. Moses Eterigho Emetere - Photo 7" loading="lazy">
+        <figcaption>Internal Awards, Bowen University</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="assets/photo8.jpg" alt="Prof. Moses Eterigho Emetere - Photo 8" loading="lazy">
+        <figcaption>Keynote Lecture</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="assets/photo9.jpg" alt="Prof. Moses Eterigho Emetere - Photo 9" loading="lazy">
+        <figcaption>Conference Chat, Universite d'Montreal, Canada</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="assets/photo10.jpg" alt="Prof. Moses Eterigho Emetere - Photo 10" loading="lazy">
+        <figcaption>Conference Activity, Cambridge University, UK</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <section>
     <h2>About</h2>
@@ -103,9 +183,10 @@
   <section>
     <h2>Education</h2>
     <ul>
-      <li><strong>Ph.D., Industrial Physics (Atmospheric and Communication Physics)</strong>, Covenant University, Ota, Nigeria</li>
       <li><strong>B.Tech., Applied Physics</strong>, Ladoke Akintola University of Technology, Ogbomoso, Nigeria</li>
-      <li><strong>Ph.D., Solid State Physics</strong> (second doctorate)</li>
+      <li><strong>M.Tech., Solid State Physics </strong>, Federal University of Technology, Minna, Nigeria</li>
+      <li><strong>Ph.D., Solid State Physics</strong>, Federal University of Technology, Minna, Nigeria</li>
+      <li><strong>Ph.D., Industrial Physics (Atmospheric and Communication Physics)</strong>, Covenant University, Ota, Nigeria</li>
     </ul>
   </section>
 
@@ -113,6 +194,8 @@
     <h2>Appointments</h2>
     <ul>
       <li>Professor, Physics Programme, College of Agriculture, Engineering and Science, Bowen University, Iwo, Nigeria</li>
+      <li>Visiting Professor, Department of Electrical Engineering Technology, University of Johannesburg, South Africa</li>
+      <li>Visiting Professor, Department of Cybersecurity, Nigerian University of Technology and Management, Nigeria</li>
       <li>Faculty, Department of Physics, Covenant University, Ota, Nigeria</li>
       <li>Postdoctoral Fellow, Department of Mechanical Engineering Science, University of Johannesburg, South Africa</li>
     </ul>
@@ -129,96 +212,74 @@
 
   <section>
     <h2>Books</h2>
-
     <div class="publication">
       <p><strong>Introduction to Environmental Data Analysis and Modeling</strong></p>
       <p>M.E. Emetere and E.T. Akinlabi. Springer, Lecture Notes in Networks and Systems, vol. 58 (2020).</p>
       <p><a href="https://link.springer.com/978-3-030-36206-5" target="_blank" rel="noopener">[Springer]</a></p>
-    
       <details><summary>Abstract</summary><p>A systematic study examining theoretical frameworks, parametric variations, and practical applications related to introduction to environmental data analysis and modeling.</p></details>
     </div>
-
     <div class="publication">
       <p><strong>Environmental Modeling Using Satellite Imaging and Dataset Re-processing</strong></p>
       <p>M.E. Emetere. Springer (2019).</p>
-    
-      <details><summary>Abstract</summary><p>A systematic study examining theoretical frameworks, parametric variations, and practical applications related to environmental modeling using satellite imaging and dataset r.</p></details>
+      <details><summary>Abstract</summary><p>A systematic study examining theoretical frameworks, parametric variations, and practical applications related to environmental modeling using satellite imaging and dataset re-processing.</p></details>
     </div>
   </section>
 
   <section>
     <h2>Selected Publications</h2>
-
     <div class="publication">
       <p><strong>Domestic Wind Energy Planning for Deprived Communities in the Tropics: A Case Study of Nigeria</strong></p>
       <p>M.E. Emetere, O.E. Dania, S.A. Afolalu. <em>International Journal of Renewable Energy Development</em> 12(2) (2023).</p>
       <p><a href="https://doi.org/10.14710/ijred.2023.44018" target="_blank" rel="noopener">[DOI]</a></p>
-    
       <details><summary>Abstract</summary><p>A technical and socioeconomic evaluation of wind energy potential in tropical rural communities using modified Weibull and Rayleigh distribution models to support off-grid electrification.</p></details>
     </div>
-
     <div class="publication">
       <p><strong>Improved Biogas Production from Human Excreta Using Chicken Feather Powder: A Sustainable Option to Eradicating Poverty</strong></p>
       <p>M.E. Emetere, L. Chikwendu, S.A. Afolalu. <em>Global Challenges</em>, 2100117 (2022).</p>
-    
       <details><summary>Abstract</summary><p>An experimental investigation evaluating chicken feather powder as a bio-additive to enhance anaerobic digestion and biogas yield from human excreta for sustainable rural energy.</p></details>
     </div>
-
     <div class="publication">
       <p><strong>Metaheuristic Conformal Solutions for Organic Photovoltaic I&ndash;V Curve Tracers</strong></p>
       <p>T.J. Abodunrin, M.E. Emetere, N.O. Obafemi, O.F. Oyetade. <em>Physics Open</em> 9, 100087 (2021).</p>
-    
       <details><summary>Abstract</summary><p>Development of metaheuristic optimization algorithms to model and trace current-voltage (I–V) performance characteristics of organic photovoltaic devices under varying environmental conditions.</p></details>
     </div>
-
     <div class="publication">
       <p><strong>Comparative Assessment of Ground and Satellite Aerosol Observations over Lagos, Nigeria</strong></p>
       <p>M.E. Emetere and M. Valipour (2019).</p>
       <p><a href="https://hrcak.srce.hr/231264" target="_blank" rel="noopener">[Link]</a></p>
-    
       <details><summary>Abstract</summary><p>Comparative statistical and physical evaluation of ground-based AERONET and satellite-derived MISR aerosol optical depth measurements over the coastal urban atmosphere of Lagos, Nigeria.</p></details>
     </div>
-
     <div class="publication">
       <p><strong>Systemic Study of Aerosol Loading and Retention over Praia-Cape Verde: Satellite and Ground Observation Analysis</strong></p>
       <p>M.E. Emetere, M.L. Akinyemi, M. Ojewumi. <em>Polish Journal of Environmental Studies</em> 27(1), 71&ndash;78 (2018).</p>
       <p><a href="https://www.pjoes.com/Systemic-Study-of-Aerosol-Loading-and-Retention-over-Praia-Cape-Verde-Satellite-and,70173,0,2.html" target="_blank" rel="noopener">[Journal page]</a></p>
-    
       <details><summary>Abstract</summary><p>Analysis of a 14-year (2000–2013) satellite and ground observation dataset (MISR and AERONET) to investigate aerosol loading, vertical dispersion, and retention dynamics over Praia, Cape Verde.</p></details>
     </div>
-
     <div class="publication">
       <p><strong>Empirical Investigation of Locally Made Biodiesel on the Automobile Properties of Diesel Engine</strong></p>
       <p>M.E. Emetere, A.D. Adejumo, S.A. Adelekan. <em>MethodsX</em> 5, 1456&ndash;1464 (2018).</p>
-    
       <details><summary>Abstract</summary><p>Experimental characterization of locally synthesized biodiesel blends and their thermal, mechanical, and emission effects on compression-ignition diesel engines.</p></details>
     </div>
-
     <div class="publication">
       <p><strong>Lightning as a Source of Electricity: Atmospheric Modeling of Electromagnetic Fields</strong></p>
       <p>M.E. Emetere. <em>International Journal of Technology</em> 8(3), 508&ndash;518 (2017).</p>
       <p><a href="https://doi.org/10.14716/ijtech.v8i3.5783" target="_blank" rel="noopener">[DOI]</a></p>
-    
       <details><summary>Abstract</summary><p>Theoretical and numerical modeling of transient electromagnetic fields generated during atmospheric lightning discharges to assess energy harvesting feasibility.</p></details>
     </div>
-
     <div class="publication">
       <p><strong>A Simple Technique for Sustaining Solar Energy Production in Active Convective Coastal Regions</strong></p>
       <p>M.E. Emetere, M.L. Akinyemi, E.B. Edeghe. <em>International Journal of Photoenergy</em> (2016).</p>
-    
       <details><summary>Abstract</summary><p>Development of optical and thermal mitigation strategies to stabilize photovoltaic power output under rapid cloud-cover fluctuations in active tropical coastal climates.</p></details>
     </div>
-
     <div class="publication">
       <p><strong>Magnetically Controlled Quantum Teleportation Using the Bloch Catalyst</strong></p>
       <p>M.E. Emetere. <em>TELKOMNIKA Indonesian Journal of Electrical Engineering</em> 13(1), 1&ndash;9 (2015).</p>
       <p><a href="https://doi.org/10.11591/telkomnika.v13i1.6437" target="_blank" rel="noopener">[DOI]</a></p>
-    
       <details><summary>Abstract</summary><p>Analytical formulation of magnetically modulated quantum state transfer protocols utilizing Bloch NMR-based spin-catalysis dynamics.</p></details>
     </div>
   </section>
 
-  <section id="all-publications">
+   <section id="all-publications">
     <h2>Complete Publication List</h2>
     <p class="note">485 entries, grouped by year. Click a year to expand.</p>
     <details class="year"><summary>2026 <span class="count">(6)</span></summary>
